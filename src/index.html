@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>番茄钟</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #c0392b;
+      --btn-bg: #a93226;
+      --fg: #ffffff;
+    }
+
+    body {
+      font-family: -apple-system, "PingFang SC", sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 48px 24px 36px;
+      user-select: none;
+      transition: background 0.4s ease;
+      -webkit-app-region: drag;
+    }
+
+    /* Tab bar */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      -webkit-app-region: no-drag;
+    }
+
+    .tab {
+      padding: 6px 18px;
+      border-radius: 20px;
+      border: none;
+      background: rgba(255,255,255,0.15);
+      color: var(--fg);
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .tab.active {
+      background: rgba(255,255,255,0.9);
+      color: var(--bg);
+      font-weight: 600;
+    }
+
+    /* Timer */
+    .timer-wrap {
+      text-align: center;
+    }
+
+    .timer {
+      font-size: 88px;
+      font-weight: 700;
+      letter-spacing: -4px;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mode-label {
+      margin-top: 8px;
+      font-size: 15px;
+      opacity: 0.85;
+      letter-spacing: 2px;
+    }
+
+    /* Dots */
+    .dots {
+      font-size: 22px;
+      min-height: 32px;
+      letter-spacing: 4px;
+    }
+
+    .count {
+      font-size: 12px;
+      opacity: 0.7;
+      margin-top: 4px;
+      letter-spacing: 1px;
+    }
+
+    /* Buttons */
+    .buttons {
+      display: flex;
+      gap: 12px;
+      -webkit-app-region: no-drag;
+    }
+
+    .btn {
+      padding: 14px 36px;
+      border-radius: 32px;
+      border: none;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.2s;
+      background: rgba(255,255,255,0.2);
+      color: var(--fg);
+      letter-spacing: 1px;
+    }
+
+    .btn:active { transform: scale(0.96); }
+
+    .btn-primary {
+      background: rgba(255,255,255,0.92);
+      color: var(--bg);
+      min-width: 120px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="tabs">
+    <button class="tab active" data-mode="work">专注</button>
+    <button class="tab" data-mode="short_break">短休息</button>
+    <button class="tab" data-mode="long_break">长休息</button>
+  </div>
+
+  <div class="timer-wrap">
+    <div class="timer" id="timer">25:00</div>
+    <div class="mode-label" id="modeLabel">专注时间</div>
+  </div>
+
+  <div style="text-align:center">
+    <div class="dots" id="dots"></div>
+    <div class="count" id="count"></div>
+  </div>
+
+  <div class="buttons">
+    <button class="btn btn-primary" id="startBtn">开始</button>
+    <button class="btn" id="resetBtn">重置</button>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
